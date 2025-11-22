@@ -24,7 +24,7 @@ export default function Button(params:btnParams) {
     }
 
     return (
-        <button onClick={params.onClick} className={params.className + ' ' + 'w-fit px-5 py-3 rounded-full border-none  text-black'}>
+        <button onClick={params.onClick} className={params.className + ' ' + 'w-full px-5 py-3 fixed bottom-0  border-none  text-black'}>
             {params.label}
         </button>
     );

@@ -1,20 +1,46 @@
 "use client"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
-export default function ItemCard() {
+export default function ItemCard({ item }: { item: any }) {
     const [isChecked, setIsChecked] = useState(false)
 
+    useEffect(() => {
+
+        fetch("/api/update-item", {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ id: item.id, isChecked })
+        }).then(res => res.json())
+            .then(data => {
+                console.log(data)
+            })
+            .catch(err => {
+                console.error(err)
+                alert("Error updating item")
+            })
+    }, [isChecked])
+
     return (
-        <div className="bg-white p-3 w-fit text-black flex 
-        items-center rounded-md m-10">
+        <div className="bg-white p-3 text-black flex 
+        items-center rounded-md m-10 w-full">
             <input onChange={() => setIsChecked(!isChecked)}
-                type="checkbox" className="mr-5" />
-            <p
-                style={isChecked ? {
+                type="checkbox" className="mr-5 " />
+            <div>
+                <p
+                    style={isChecked ? {
+                        textDecoration: 'line-through',
+                        color: 'gray'
+                    } : { textDecoration: 'none' }}>
+                    {item.title}</p>
+
+                <p className="text-gray-600" style={isChecked ? {
                     textDecoration: 'line-through',
-                    color: 'gray'
+
                 } : { textDecoration: 'none' }}>
-                Lorem ipsum dolor sit amet.</p>
+                    {item.description}</p>
+            </div>
         </div>
     )
 }
