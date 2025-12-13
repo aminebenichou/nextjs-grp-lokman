@@ -1,12 +1,14 @@
 'use client'
 import { useState } from "react";
 import Button from "../components/addButton";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 export default function(){
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [error, setError] = useState("");
+    const router = useRouter()
+
     const handleSubmit = (e:any)=>{
         e.preventDefault()
 
@@ -31,7 +33,7 @@ export default function(){
             console.error(err)
             alert("Error adding item")
         })
-        redirect("/")
+        router.back()
     }
 
     return(
